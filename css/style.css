@@ -1,0 +1,1414 @@
+/* HIDE DEFAULT CURSOR EVERYWHERE - ADDING MY OWN CUSTOM CURSOR INSTEAD */
+
+* {
+	cursor: none !important;
+	-webkit-box-sizing: border-box;
+	-moz-box-sizing: border-box;
+	-ms-box-sizing: border-box;
+	box-sizing: border-box;
+}
+
+#custom-cursor {
+	pointer-events: none; 
+    position: fixed;      
+    z-index: 10000;
+    width: 40px; 
+    height: 40px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    transform: translate(-50%, -50%);
+}
+
+
+/* HOVER STATUS FOR CURSOR */
+a:hover, button:hover {
+  /* SHOW POINTER PNG VIA JAVASCRIPT FILE */
+}
+
+
+body {
+	padding: 0;
+	margin: 0;
+	font-family: "Courier New", Courier, monospace;
+	overflow-x: hidden;
+	overflow-y: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+a,
+button {
+	font-family: "Courier New", Courier, monospace;
+}
+
+button {
+	background: none;
+	border: none;
+}
+
+/*=====================DEFAULT=====================*/
+
+#game {
+	position: relative;
+	width: 100vw;
+	height: 100vh;
+	overflow: hidden;
+}
+
+#scene {
+	position: relative;
+	width: 100%;
+	height: 100%;
+}
+
+#background {
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+	background: black;
+}
+
+/* HOTSPOT [CLICK PARAMS] */
+
+.hotspot {
+	position: absolute;
+	cursor: pointer;
+}
+
+.hotspot:hover {
+	filter: drop-shadow(0 0 10px red);
+}
+
+/* ============================ */
+
+#main-menu {
+	position: absolute;
+	width: 100%;
+	height: 100%;
+	z-index: 999;
+	background-color: black;
+}
+
+#main-menu img {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+}
+
+#new-game-btn {
+	top: 0;
+	left: 10%;
+	transform: translate(-21.5%, 15%) scale(25%);
+}
+
+#new-game-btn:hover {
+	filter: drop-shadow(0 0 30px #fff) brightness(1.2);
+	cursor: pointer;
+}
+
+#game {
+	display: none;
+}
+
+#back-btn {
+	position: absolute;
+	top: 20px;
+	left: 20px;
+	z-index: 9999;
+	transform: scaleX(-1);
+
+	background: none;
+	border: none;
+	color: white;
+	cursor: pointer;
+
+	display: none;
+}
+
+#back-btn img {
+	width: 20px;
+	height: auto;
+}
+
+.n-left-arrow {
+	width: 20px;
+	height: auto;
+	transform: scaleX(-1);
+}
+
+.n-right-arrow {
+	width: 20px;
+	height: auto;
+}
+
+/* ==== BOTTOM UI BAR ==== */
+
+#bottom-bar {
+	position: absolute;
+	bottom: 0;
+	width: 100%;
+	height: 60px;
+	background: black;
+	color: white;
+	display: flex;
+}
+
+#hover-text {
+	flex: 3;
+	padding: 10px 20px;
+	font-size: 16px;
+	align-content: center;
+	font-family: "Courier New", monospace;
+	color: #ff0000;
+	text-shadow: 0 0 5px #ff0000;
+	letter-spacing: 1px;
+	border: red solid 1px;
+}
+
+#inventory-btn {
+	flex: 1;
+	background: black;
+	color: red;
+	border: red solid 1px;
+	font-size: 16px;
+}
+
+#inventory-panel {
+	position: absolute;
+	bottom: 0;
+	left: 0;
+	width: 100%;
+	height: 40%;
+	background: rgba(0, 0, 0, 0.95);
+	border: red solid 1px;
+	display: none;
+	flex-direction: column;
+	z-index: 2000;
+}
+
+#inventory-carousel {
+	display: flex;
+	justify-content: center;
+	align-content: center;
+	overflow-x: auto;
+	gap: 30px;
+	padding: 40px;
+	overflow-y: hidden;
+}
+
+.inventory-item {
+	min-width: 130px;
+	text-align: center;
+	color: white;
+	cursor: pointer;
+}
+
+.inventory-item img {
+	width: 176px;
+	height: auto;
+}
+
+.inventory-item img:hover {
+	width: 200px;
+}
+
+#item-info {
+	color: white;
+	padding: 10px 20px;
+}
+
+#close-inventory {
+	position: absolute;
+	top: 10px;
+	right: 20px;
+	background: none;
+	border: none;
+	color: white;
+	font-size: 24px;
+	cursor: pointer;
+}
+
+/* ============================ */
+
+/* ==== DIALOGUE ==== */
+
+#dialogue-box {
+	position: absolute;
+	bottom: 120px;
+	left: 50%;
+	transform: translateX(-50%);
+	width: 70%;
+	padding: 30px;
+	background: rgba(0, 0, 0, 0.9);
+	border: 2px solid red;
+	color: white;
+	display: none;
+	box-shadow:
+		rgba(0, 0, 0, 0.25) 0px 54px 55px,
+		rgba(0, 0, 0, 0.12) 0px -12px 30px,
+		rgba(0, 0, 0, 0.12) 0px 4px 6px,
+		rgba(0, 0, 0, 0.17) 0px 12px 13px,
+		rgba(0, 0, 0, 0.09) 0px -3px 5px;
+}
+
+/* ==== OPTIONS ==== */
+
+#options-box {
+	display: none;
+	position: absolute;
+	justify-content: center;
+	transform: translateX(-50%);
+
+	bottom: 225px;
+	left: 50%;
+	width: 70%;
+	gap: 200px;
+}
+
+#options-box.active {
+	display: flex;
+	justify-content: center;
+	gap: 200px;
+}
+
+.option {
+	display: inline-flex;
+	justify-content: center;
+	align-items: center;
+
+	width: 200px;
+	background: black;
+	border: 2px solid red;
+	color: white;
+	padding: 15px;
+	cursor: pointer;
+}
+
+.option:hover {
+	color: red;
+}
+/* ============================ */
+
+/* ==== MENU BUTTON ==== */
+#menu {
+	position: absolute;
+	width: 50px;
+	height: 50px;
+	top: 20px;
+	right: 20px;
+	background: none;
+	border: none;
+	padding: 0;
+	cursor: pointer;
+	z-index: 1000;
+	transition:
+		transform 0.2s ease,
+		filter 0.2s ease;
+}
+
+#menu img {
+	width: 100%;
+	height: 100%;
+	display: block;
+}
+
+#menu:hover {
+	transform: scale(1.1);
+	filter: drop-shadow(0 0 8px red);
+}
+
+.overlay-hidden {
+	display: none;
+}
+
+.overlay-visible {
+	display: flex !important;
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	background: rgba(0, 0, 0, 0.8);
+	justify-content: center;
+	align-items: center;
+	z-index: 9999;
+}
+
+.pause-content {
+	background: black;
+	border: 2px solid red;
+	padding: 30px;
+	display: flex;
+	flex-direction: column;
+	gap: 15px;
+}
+
+.pause-btn {
+	background: black;
+	color: red;
+	border: 1px solid red;
+	padding: 10px 30px;
+	font-family: "Courier New", monospace;
+	cursor: pointer;
+}
+
+.pause-btn:hover {
+	background: red;
+	color: black;
+}
+
+/* ============================ */
+
+.wrap-loader {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	height: 100vh;
+	background: #000;
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	z-index: 5000;
+}
+
+.loader {
+	position: relative;
+	width: 175px;
+	height: 175px;
+	margin: 50px;
+}
+
+.red-ring {
+	position: absolute;
+	width: 100%;
+	height: 100%;
+	border: 4px solid rgba(255, 0, 0, 0.1);
+	border-top: 4px solid #ff0000;
+	border-radius: 50%;
+	animation: spin 1s linear infinite;
+}
+
+.wrap-text {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	color: white;
+	font-family: "Courier New", monospace;
+	font-size: 2em;
+}
+
+@keyframes spin {
+	0% {
+		transform: rotate(0deg);
+	}
+	100% {
+		transform: rotate(360deg);
+	}
+}
+
+.loader-text {
+	color: #ff0000;
+	margin-top: 20px;
+	letter-spacing: 4px;
+	animation: blink 1s infinite alternate;
+}
+
+@keyframes blink {
+	from {
+		opacity: 0.3;
+	}
+	to {
+		opacity: 1;
+	}
+}
+
+#game {
+	transition: opacity 0.8s ease-in-out;
+	opacity: 1;
+}
+
+.fade-out {
+	opacity: 0 !important;
+}
+
+#loading-screen {
+	transition: opacity 1s ease;
+}
+
+.loader-hidden {
+	opacity: 0;
+	pointer-events: none;
+}
+
+/* ============================ */
+
+/*=====================MAIN ROOM=====================*/
+
+/* ==== LIVING ROOM ==== */
+
+#living-room {
+	top: 0%;
+	right: 27.3%;
+}
+
+#living-room img {
+	width: 80%;
+	height: auto;
+}
+
+#tv-stand {
+	bottom: 0%;
+	right: 12.4%;
+}
+
+#tv-stand img {
+	width: 75%;
+	height: auto;
+}
+
+#sofa-seat {
+	top: 31%;
+	right: 45.1%;
+}
+#sofa-seat img {
+	width: 81%;
+	height: auto;
+}
+
+/* ==== STAIRS ==== */
+
+#stairs {
+	top: 0%;
+	left: 7.1%;
+}
+
+#stairs img {
+	width: 76%;
+	height: auto;
+}
+
+/*=====================UPSTAIRS=====================*/
+
+/* ==== GO BEDROOM ==== */
+
+#upstairs-bedroom {
+	top: 0%;
+	right: 7.1%;
+}
+
+#upstairs-bedroom img {
+	width: 223px;
+	height: auto;
+}
+
+/* ==== GO STAIRS ==== */
+
+#upstairs-stairs {
+	top: 300px;
+	left: 7.1%;
+}
+
+#upstairs-stairs img {
+	width: 698px;
+	height: auto;
+}
+
+#upstairs-plant {
+	top: 0%;
+	right: 21%;
+}
+
+#upstairs-plant img {
+	width: 336px;
+	height: auto;
+}
+
+#upstairs-papers {
+	bottom: 15%;
+	right: 30%;
+}
+
+#upstairs-papers img {
+	width: 340px;
+	height: auto;
+}
+
+#upstairs-bathroom {
+	top: 0%;
+	right: 50%;
+}
+
+#upstairs-bathroom img {
+	width: 414px;
+	height: auto;
+}
+
+/*=====================BATHROOM=====================*/
+
+/*=====================BATHROOM=====================*/
+
+#bathroom-bathtub {
+	bottom: -1%;
+	right: 7.1%;
+}
+
+#bathroom-bathtub img {
+	width: 411px;
+	height: auto;
+}
+
+#bathroom-toilet {
+	bottom: 8%;
+	right: 29%;
+}
+
+#bathroom-toilet img {
+	width: 416px;
+	height: auto;
+}
+
+#bathroom-sink {
+	bottom: 17%;
+	left: 26%;
+}
+
+#bathroom-sink img {
+	width: 416px;
+	height: auto;
+}
+
+#bathroom-cabinet {
+	top: 7%;
+	left: 25.5%;
+}
+
+#bathroom-cabinet img {
+	width: 334px;
+	height: auto;
+}
+
+#bathroom-rug {
+	bottom: 0%;
+	left: 28.1%;
+}
+
+#bathroom-rug img {
+	width: 570px;
+	height: auto;
+}
+
+/*=====================BATHROOM CABINET=====================*/
+
+#cabinetOpen-towel {
+	bottom: 34%;
+	left: 32.9%;
+}
+
+#cabinetOpen-towel img {
+	width: 203px;
+	height: auto;
+}
+
+#cabinetOpen-notepad {
+	bottom: 37%;
+	right: 31.2%;
+}
+
+#cabinetOpen-notepad img {
+	width: 204px;
+	height: auto;
+}
+
+/*=====================BEDROOM=====================*/
+
+/* ==== TEDDY BEAR ==== */
+
+#bedroom-teddy {
+	top: 55px;
+	right: 12%;
+}
+
+#bedroom-teddy img {
+	width: 250px;
+	height: auto;
+}
+
+#bedroom-bin {
+	top: 166px;
+	right: 60%;
+}
+
+#bedroom-bin img {
+	width: 130px;
+	height: auto;
+}
+
+#bedroom-bed {
+	top: 0%;
+	right: 7.1%;
+}
+
+#bedroom-bed img {
+	width: 530px;
+	height: auto;
+}
+
+#bedroom-wardrobe {
+	top: 0%;
+	left: 7.1%;
+}
+
+#bedroom-wardrobe img {
+	width: 250px;
+	height: auto;
+}
+
+#bedroom-desk {
+	top: 0%;
+	left: 38.5%;
+}
+
+#bedroom-desk img {
+	width: 352px;
+	height: auto;
+}
+
+#bedroom-rug {
+	bottom: 0%;
+	right: 7.1%;
+}
+
+#bedroom-rug img {
+	width: 669px;
+	height: auto;
+}
+
+/*================BEDROOM DESK=====================*/
+
+#bedroom-desk-laptop {
+	bottom: 15%;
+	right: 13.7%;
+}
+
+#bedroom-desk-laptop img {
+	width: 636px;
+	height: auto;
+}
+
+#bedroom-desk-paper {
+	bottom: 0%;
+	left: 18.4%;
+}
+
+#bedroom-desk-paper img {
+	width: 636px;
+	height: auto;
+}
+
+#bedroom-desk-vase {
+	top: 19%;
+	left: 10%;
+}
+
+#bedroom-desk-vase img {
+	width: 220px;
+	height: auto;
+}
+
+#bedroom-desk-plants {
+	top: 18%;
+	left: 20.5%;
+}
+
+#bedroom-desk-plants img {
+	width: 199px;
+	height: auto;
+}
+
+#bedroom-desk-walkie-talkie {
+	top: 24%;
+	left: 36%;
+}
+
+#bedroom-desk-walkie-talkie img {
+	width: 328px;
+	height: auto;
+}
+
+/* === [WT] WALKIE TALKIE UI === */
+
+#wt-scene {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100vh;
+	z-index: 2000;
+	display: none;
+}
+
+#wt-ui-container {
+	position: absolute;
+	right: 10%;
+	top: 50%;
+	transform: translateY(-50%);
+	display: none;
+	flex-direction: column;
+	align-items: center;
+}
+
+#wt-controls {
+	display: flex;
+	align-items: center;
+	color: white;
+	font-family: "Courier New", Courier, monospace;
+	font-size: 120px;
+}
+
+.wt-dial {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 20px;
+}
+
+.wt-arrow {
+	width: 60px;
+	cursor: pointer;
+	transition: transform 0.1s;
+}
+
+.wt-arrow.up {
+	transform: rotate(270deg);
+}
+
+.wt-arrow:active {
+	transform: scale(0.9) rotate(270deg);
+}
+
+.wt-arrow.up:active {
+	transform: scale(0.9) rotate(270deg);
+}
+
+.wt-arrow.down {
+	transform: rotate(90deg);
+}
+
+.wt-arrow:active {
+	transform: scale(0.9) rotate(90deg);
+}
+
+.wt-arrow.down:active {
+	transform: scale(0.9) rotate(90deg);
+}
+
+#wt-connect-btn {
+	margin-right: 200px;
+	padding: 15px 30px;
+	font-size: 24px;
+	background: rgba(0, 0, 0, 0.9);
+	color: red;
+	border: 2px solid red;
+	cursor: pointer;
+	display: block;
+}
+
+#wt-connect-btn:hover {
+	color: black;
+	background-color: red;
+}
+
+/*================LIGHTS OUT=====================*/
+
+#lights-on-screen {
+	display: none;
+	position: fixed;
+	inset: 0;
+	width: 100vw;
+	height: 100vh;
+	background: #000;
+	z-index: 9999;
+
+	justify-content: center;
+	align-items: center;
+}
+
+#lights-on-screen.active {
+	display: flex;
+}
+
+#lights-on-screen .container {
+	width: 100%;
+	max-width: 600px;
+	margin: auto;
+	text-align: center;
+}
+
+.instructions {
+	font-size: 1.25rem;
+	color: #ff0000;
+	line-height: 1.6;
+	max-width: 700px;
+	margin-left: auto;
+	margin-right: auto;
+	font-weight: 600;
+}
+
+.stats {
+	display: flex;
+	gap: 2rem;
+	justify-content: center;
+	align-items: center;
+	margin-bottom: 1rem;
+}
+
+.moves {
+	font-size: 1rem;
+	font-weight: 700;
+	color: #3a3028;
+	letter-spacing: 0.1em;
+	background: #1a1512;
+	color: #ff0000;
+	padding: 0.4rem 1.2rem;
+	border-radius: 2px;
+	box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+.controls {
+	display: flex;
+	gap: 1rem;
+	justify-content: center;
+}
+
+.control-panel {
+	background: linear-gradient(135deg, #ff00 0%, #c8b8a0 100%);
+	padding: 2.5rem;
+	border-radius: 8px;
+	box-shadow:
+		0 8px 0 #3a3028,
+		0 12px 24px rgba(0, 0, 0, 0.4),
+		inset 0 1px 0 rgba(255, 255, 255, 0.3);
+	border: 3px solid #4a3f35;
+	position: relative;
+	max-width: 580px;
+	margin: 0 auto;
+}
+
+.control-panel::before {
+	content: "";
+	position: absolute;
+	top: 10px;
+	left: 10px;
+	right: 10px;
+	bottom: 10px;
+	border: 1px solid rgba(0, 0, 0, 0.1);
+	border-radius: 4px;
+	pointer-events: none;
+}
+
+.rivet {
+	position: absolute;
+	width: 12px;
+	height: 12px;
+	background: radial-gradient(circle at 30% 30%, #6a5f55, #3a3028);
+	border-radius: 50%;
+	box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.rivet:nth-child(1) {
+	top: 15px;
+	left: 15px;
+}
+
+.rivet:nth-child(2) {
+	top: 15px;
+	right: 15px;
+}
+
+.rivet:nth-child(3) {
+	bottom: 15px;
+	left: 15px;
+}
+
+.rivet:nth-child(4) {
+	bottom: 15px;
+	right: 15px;
+}
+
+.grid-wrapper {
+	position: relative;
+	display: inline-block;
+}
+
+.grid-labels {
+	position: absolute;
+	font-size: 0.7rem;
+	font-weight: 700;
+	color: #3a3028;
+	letter-spacing: 0.05em;
+}
+
+.grid-labels.top {
+	top: -25px;
+	left: 0;
+	right: 0;
+	display: flex;
+	justify-content: space-around;
+	padding: 0 35px;
+}
+
+.grid-labels.left {
+	left: -25px;
+	top: 0;
+	bottom: 0;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-around;
+	padding: 35px 0;
+}
+
+.puzzle-grid {
+	display: grid;
+	grid-template-columns: repeat(5, 1fr);
+	grid-template-rows: repeat(5, 1fr);
+	gap: 10px;
+	width: 450px;
+	height: 450px;
+	padding: 30px;
+	background: #2a2520;
+	border-radius: 4px;
+	border: 2px solid #1a1512;
+	box-shadow: inset 0 4px 12px rgba(0, 0, 0, 0.6);
+}
+
+.puzzle-grid.solved {
+	animation: solveFlash 0.6s ease;
+}
+
+@keyframes solveFlash {
+	0%,
+	100% {
+		box-shadow: inset 0 4px 12px rgba(0, 0, 0, 0.6);
+	}
+
+	50% {
+		box-shadow: inset 0 4px 12px rgba(255, 0, 00, 0.4);
+	}
+}
+
+.light {
+	border-radius: 3px;
+	cursor: pointer;
+	transition: all 0.15s ease;
+	position: relative;
+	border: 3px solid #1a1512;
+	box-shadow:
+		0 3px 0 #1a1512,
+		inset 0 2px 0 rgba(255, 255, 255, 0.1);
+}
+
+.light::before {
+	content: "";
+	position: absolute;
+	inset: 4px;
+	border-radius: 1px;
+	background: linear-gradient(135deg, transparent 0%, rgba(255, 255, 255, 0.1) 100%);
+	pointer-events: none;
+}
+
+.light.off {
+	background: linear-gradient(135deg, #3a3028 0%, #2a0000 100%);
+}
+
+.light.on {
+	background: radial-gradient(circle at 50% 50%, #fff5e6, #ff5500 20%, #cc1100 70%, #ff0000);
+	box-shadow:
+		0 3px 0 #1a1512,
+		0 0 20px rgba(255, 0, 0, 0.8),
+		0 0 40px rgba(255, 0, 0, 0.4),
+		inset 0 2px 4px rgba(255, 0, 0, 0.4);
+}
+
+.light:active {
+	transform: translateY(1px);
+	box-shadow:
+		0 1px 0 #1a1512,
+		inset 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+.victory-message {
+	display: none;
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	font-size: 48px;
+	color: #ff0000;
+	padding: 65px;
+	background-color: #000000;
+	opacity: 1;
+	border: 2px red solid;
+	z-index: 3000;
+	text-shadow: 0 0 15px #ff0000;
+	box-shadow:
+		rgba(0, 0, 0, 0.25) 0px 500px 5px,
+		rgba(255, 0, 0, 0.12) 0px -12px 30px,
+		rgba(0, 0, 0, 0.12) 0px 4px 6px,
+		rgba(255, 0, 0, 0.17) 0px 12px 13px,
+		rgba(0, 0, 0, 0.09) 0px -3px 5px;
+}
+
+.victory-message.show {
+	display: block;
+}
+
+.LO-next {
+	padding: 10px;
+	background-color: #000;
+	opacity: 1;
+	border: 2px red solid;
+	color: white;
+	text-decoration: none;
+	font-size: 0.75em;
+	box-shadow:
+		rgba(0, 0, 0, 0.25) 0px 54px 55px,
+		rgba(255, 0, 0, 0.12) 0px -12px 30px,
+		rgba(0, 0, 0, 0.12) 0px 4px 6px,
+		rgba(255, 0, 0, 0.17) 0px 12px 13px,
+		rgba(0, 0, 0, 0.09) 0px -3px 5px;
+}
+
+.LO-next:hover {
+	background-color: #f00;
+	box-shadow:
+		rgba(0, 0, 0, 0.25) 0px 54px 55px,
+		rgba(255, 0, 0, 0.12) 0px -12px 30px,
+		rgba(0, 0, 0, 0.12) 0px 4px 6px,
+		rgba(255, 0, 0, 0.17) 0px 12px 13px,
+		rgba(0, 0, 0, 0.09) 0px -3px 5px;
+}
+
+@keyframes blink {
+	0%,
+	100% {
+		opacity: 1;
+	}
+
+	50% {
+		opacity: 0.6;
+	}
+}
+
+/*================DONT LEAVE ME SEQUENCE [DLM]=====================*/
+
+/* ==== [DLM] SOFA ==== */
+
+#dlm-sofa {
+	top: 325px;
+	right: 7.1%;
+}
+
+#dlm-sofa img {
+	width: 436px;
+	height: auto;
+}
+
+/* ==== [DLM] BOOKSHELF ==== */
+
+#dlm-bookshelf {
+	top: 129px;
+	left: 357px;
+}
+
+#dlm-bookshelf img {
+	width: 212px;
+	height: auto;
+}
+
+/* ==== [DLM] LOCKED-CABINET ==== */
+
+#dlm-locked-cabinet {
+	top: 275px;
+	left: 592px;
+}
+
+#dlm-locked-cabinet img {
+	width: 205px;
+	height: auto;
+}
+
+/* ==== [DLM] LOCKED-DOOR ==== */
+
+#dlm-locked-door {
+	top: 8.8%;
+	right: 30.8%;
+}
+
+#dlm-locked-door img {
+	width: 208px;
+	height: auto;
+}
+
+/* ==== [DLM] HANGING PHOTOS ==== */
+
+#dlm-hanging-photos {
+	top: 5px;
+	left: 29.1%;
+}
+
+#dlm-hanging-photos img {
+	width: 478px;
+	height: auto;
+}
+
+/* PHOTO CAROUSEL OVERLAY */
+
+#photo-popup {
+	display: none;
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100vw;
+	height: 100vh;
+	background: rgba(0, 0, 0, 0.95);
+	z-index: 3000;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+}
+
+#close-photo-popup {
+	position: absolute;
+	top: 20px;
+	left: 20px;
+	background: none;
+	border: none;
+	cursor: pointer;
+}
+
+#close-photo-popup img {
+	width: 20px;
+	height: auto;
+	transform: rotate(180deg);
+}
+
+.carousel-container {
+	display: flex;
+	align-items: center;
+	gap: 40px;
+}
+
+.carousel-arrow {
+	width: 20px;
+	height: auto;
+	cursor: pointer;
+}
+
+#prev-photo {
+	transform: scaleX(-1);
+}
+
+#carousel-display {
+	max-height: 60vh;
+	border: 3px solid white;
+	box-shadow: 0 0 20px rgba(255, 0, 0, 0.5);
+}
+
+#carousel-caption {
+	color: white;
+	font-family: "Courier New", monospace;
+	margin-top: 20px;
+}
+
+#carousel-dots {
+	color: red;
+	font-size: 24px;
+	letter-spacing: 5px;
+	margin-top: 10px;
+}
+
+/* ==== [DLM] NIGHTSTAND ==== */
+
+#dlm-nightstand {
+	bottom: -0.5%;
+	left: 7.1%;
+}
+
+#dlm-nightstand img {
+	width: 378px;
+	height: auto;
+}
+
+/* === [DLM] PADLOCK UI === */
+
+#padlock-ui {
+	position: absolute;
+	top: 50%;
+	padding-left: 40px;
+	right: 15%;
+	text-align: center;
+}
+
+#padlock-dials {
+	background: black;
+	color: red;
+	padding: 5px;
+	font-size: 24px;
+}
+
+.dial {
+	display: flex;
+	padding: 20px;
+	margin: 10px;
+}
+
+#unlock-btn {
+	position: absolute;
+	right: 100%;
+
+	background: rgba(0, 0, 0, 0.9);
+	border: 2px solid red;
+	color: white;
+	padding: 15px 40px;
+	font-size: 28px;
+	cursor: pointer;
+}
+
+/*================DOCTORS OFFICE [DO]=====================*/
+
+/* ==== [DO] CHAIRS ==== */
+
+#do-chairs {
+	top: 21.3%;
+	bottom: 0%;
+	right: 7.1%;
+}
+
+#do-chairs img {
+	width: 475px;
+	height: auto;
+}
+
+/* ==== [DO] FAMILY PHOTO ==== */
+
+#do-family-photo {
+	top: 22px;
+	right: 44.2%;
+}
+
+#do-family-photo img {
+	width: 205px;
+	height: auto;
+}
+
+/* ==== [DO] HOLE ==== */
+
+#do-hole {
+	top: 22px;
+	right: 20%;
+}
+
+#do-hole img {
+	width: 175px;
+	height: auto;
+}
+
+/* ==== [DO] PHOTO ==== */
+
+#do-photo {
+	top: 126px;
+	left: 7.1%;
+}
+
+#do-photo img {
+	width: 124px;
+	height: auto;
+}
+
+/* ==== [DO] PLANT ==== */
+
+#do-plant {
+	top: 76px;
+	left: 15.4%;
+}
+
+#do-plant img {
+	width: 180px;
+	height: auto;
+}
+
+/* ==== [DO] RUG ==== */
+
+#do-rug {
+	bottom: 0%;
+	left: 18.5%;
+}
+
+#do-rug img {
+	width: 742px;
+	height: auto;
+}
+
+/* ==== [DO] SOFA ==== */
+
+#do-sofa {
+	top: 169px;
+	left: 24.6%;
+}
+
+#do-sofa img {
+	width: 525px;
+	height: auto;
+}
+
+/* === [MH] MIRELA HALLWAY SEQ*/
+
+#mh-door1 {
+	top: 0%;
+	left: 9.2%;
+}
+
+#mh-door1 img {
+	width: 229px;
+	height: auto;
+}
+
+#mh-door2 {
+	top: 15%;
+	left: 25.4%;
+}
+
+#mh-door2 img {
+	width: 135px;
+	height: auto;
+}
+
+#mh-door3 {
+	top: 6.7%;
+	right: 12.4%;
+}
+
+#mh-door3 img {
+	width: 202px;
+	height: auto;
+}
+
+#mh-door4 {
+	top: 21.6%;
+	right: 32.4%;
+}
+
+#mh-door4 img {
+	width: 111px;
+	height: auto;
+}

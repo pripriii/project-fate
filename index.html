@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<!-- Basic Page Needs
+  –––––––––––––––––––––––––––––––––––––––––––––––––– -->
+		<meta charset="utf-8" />
+		<title>Project F.A.T.E.</title>
+		<meta name="description" content="Project F.A.T.E." />
+		<meta name="author" content="Priscilla Yangi" />
+
+		<!-- Mobile Specific Metas
+  –––––––––––––––––––––––––––––––––––––––––––––––––– -->
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+		<!-- CSS
+  –––––––––––––––––––––––––––––––––––––––––––––––––– -->
+		<link rel="stylesheet" href="css/style.css" />
+
+		<!-- Favicon
+  –––––––––––––––––––––––––––––––––––––––––––––––––– -->
+		<link rel="icon" type="image/x-icon" href="images/favicon.ico" />
+
+		<!-- Script [SOURCES]
+  –––––––––––––––––––––––––––––––––––––––––––––––––– -->
+
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/Draggable.min.js"></script>
+		<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/handlebars.js/2.0.0/handlebars.min.js"></script>
+	</head>
+	<body>
+		<!-- CUSTOM CURSOR -->
+		<div id="custom-cursor"></div>
+
+		<!-- MAIN MENU -->
+		<div id="main-menu">
+			<img src="images/assets/main-menu/background-main-menu.png" />
+			<img src="images/assets/main-menu/dex-main-menu.gif" />
+			<img src="images/assets/main-menu/title-main-menu.png" />
+			<img id="new-game-btn" src="images/assets/main-menu/new-game-button.png" />
+		</div>
+
+		<!-- LOADING SCREEN -->
+		<div id="loading-screen" class="wrap-loader" style="display: none">
+			<div class="loader">
+				<div class="red-ring"></div>
+				<div class="wrap-text">
+					<!-- COUNTER TEXT -->
+					<div class="text"><span id="load-percentage">0</span></div>
+				</div>
+			</div>
+			<div class="loader-text">INITIALIZING PROJECT F.A.T.E.</div>
+		</div>
+
+		<div id="game-wrapper">
+			<div id="game">
+				<!-- SCENE SYSTEM -->
+
+				<div id="scene">
+					<img id="background" src="images/assets/main-room/main-room.png" />
+					<img id="carousel-arrow" src="images/assets/your-arrow-name.png" />
+
+					<!-- MAIN ROOM -->
+					<div class="hotspot" id="stairs" data-desc="Go Upstairs?">
+						<img src="images/assets/main-room/stairs.png" />
+					</div>
+
+					<div class="hotspot" id="living-room" data-desc="Go To Living Room?">
+						<img src="images/assets/main-room/sitting-room.png" />
+					</div>
+
+					<div class="hotspot" id="sofa-seat" data-desc="A green small sofa">
+						<img src="images/assets/living-room/sofa-seat.png" />
+					</div>
+
+					<div class="hotspot" id="tv-stand" data-desc="Tv on a Tv Stand">
+						<img src="images/assets/living-room/tv-stand.png" />
+					</div>
+
+					<!-- UPSTAIRS -->
+					<div class="hotspot" id="upstairs-bedroom" data-desc="Enter Bedroom?">
+						<img src="images/assets/upstairs/upstairs-bedroom.png" />
+					</div>
+
+					<div class="hotspot" id="upstairs-bathroom" data-desc="Enter Bathroom?">
+						<img src="images/assets/upstairs/upstairs-bathroom.png" />
+					</div>
+
+					<div class="hotspot" id="upstairs-papers" data-desc="Some loose pages hanging around">
+						<img src="images/assets/upstairs/upstairs-papers.png" />
+					</div>
+
+					<div class="hotspot" id="upstairs-plant" data-desc="A tall plant">
+						<img src="images/assets/upstairs/upstairs-plant.png" />
+					</div>
+
+					<div class="hotspot" id="upstairs-stairs" data-desc="Go Back Downstairs?">
+						<img src="images/assets/upstairs/upstairs-stairs.png" />
+					</div>
+
+					<!-- BATHROOM -->
+					<div class="hotspot" id="bathroom-bathtub" data-desc="The bathroom bathtub">
+						<img src="images/assets/bathroom/bathroom-bathtub.png" />
+					</div>
+
+					<div class="hotspot" id="bathroom-cabinet" data-desc="Open Cabinet?">
+						<img src="images/assets/bathroom/bathroom-cabinet.png" />
+					</div>
+
+					<div class="hotspot" id="bathroom-rug" data-desc="The bathroom rug">
+						<img src="images/assets/bathroom/bathroom-rug.png" />
+					</div>
+
+					<div class="hotspot" id="bathroom-sink" data-desc="The bathroom sink">
+						<img src="images/assets/bathroom/bathroom-sink.png" />
+					</div>
+
+					<div class="hotspot" id="bathroom-toilet" data-desc="The bathroom toilet">
+						<img src="images/assets/bathroom/bathroom-toilet.png" />
+					</div>
+
+					<div class="hotspot" id="cabinetOpen-towel" data-desc="The bathroom towel">
+						<img src="images/assets/bathroom/cabinetOpen-towel.png" />
+					</div>
+
+					<div class="hotspot" id="cabinetOpen-notepad" data-desc="Look at notepad?">
+						<img src="images/assets/bathroom/cabinetOpen-notepad.png" />
+					</div>
+
+					<!-- BEDROOM -->
+
+					<div class="hotspot" id="bedroom-rug" data-desc="A soft & comfortable rug">
+						<img src="images/assets/bedroom/bedroom-rug.png" />
+					</div>
+
+					<div class="hotspot" id="bedroom-bed" data-desc="A small single sized bed">
+						<img src="images/assets/bedroom/bedroom-bed.png" />
+					</div>
+
+					<div class="hotspot" id="bedroom-teddy" data-desc="A soft, cuddly teddy bear. Inspect?">
+						<img src="images/assets/bedroom/bedroom_teddy.png" />
+					</div>
+
+					<div class="hotspot" id="bedroom-bin" data-desc="A bin">
+						<img src="images/assets/bedroom/bedroom-bin.png" />
+					</div>
+
+					<div class="hotspot" id="bedroom-desk" data-desc="A wooden work-desk">
+						<img src="images/assets/bedroom/bedroom-desk.png" />
+					</div>
+
+					<div class="hotspot" id="bedroom-wardrobe" data-desc="A red wardrobe">
+						<img src="images/assets/bedroom/bedroom-wardrobe.png" />
+					</div>
+
+					<!-- BEDROOM DESK ITEMS -->
+					<div class="hotspot" id="bedroom-desk-laptop" data-desc="A laptop, its turned off">
+						<img src="images/assets/bedroom/bedroom-desk-laptop.png" />
+					</div>
+
+					<div class="hotspot" id="bedroom-desk-paper" data-desc="An empty page and pens">
+						<img src="images/assets/bedroom/bedroom-desk-paper.png" />
+					</div>
+
+					<div class="hotspot" id="bedroom-desk-plants" data-desc="Some succulent plants">
+						<img src="images/assets/bedroom/bedroom-desk-plants.png" />
+					</div>
+
+					<div class="hotspot" id="bedroom-desk-vase" data-desc="A red ceramic vase">
+						<img src="images/assets/bedroom/bedroom-desk-vase.png" />
+					</div>
+
+					<div
+						class="hotspot"
+						id="bedroom-desk-walkie-talkie"
+						data-desc="A walkie-talkie, take walkie-talkie?">
+						<img src="images/assets/bedroom/bedroom-desk-walkie-talkie.png" />
+					</div>
+
+					<!-- WALKIE-TALKIE MECHANISM -->
+
+					<div
+						id="wt-scene"
+						style="background-image: url(&quot;images/assets/bedroom/walkie-talkie-bg.png&quot;)">
+						<!-- UI Overlay -->
+						<div id="wt-ui-container">
+							<div id="wt-controls">
+								<button id="wt-connect-btn" onclick="checkFrequency()">Connect?</button>
+
+								<div class="wt-dial">
+									<img src="images/arrow.png" class="wt-arrow up" onclick="changeFreq(0, 1)" />
+									<span id="freq0">0</span>
+									<img src="images/arrow.png" class="wt-arrow down" onclick="changeFreq(0, -1)" />
+								</div>
+
+								<div class="wt-separator">.</div>
+
+								<div class="wt-dial">
+									<img src="images/arrow.png" class="wt-arrow up" onclick="changeFreq(1, 1)" />
+									<span id="freq1">0</span>
+									<img src="images/arrow.png" class="wt-arrow down" onclick="changeFreq(1, -1)" />
+								</div>
+
+								<div class="wt-dial">
+									<img src="images/arrow.png" class="wt-arrow up" onclick="changeFreq(2, 1)" />
+									<span id="freq2">0</span>
+									<img src="images/arrow.png" class="wt-arrow down" onclick="changeFreq(2, -1)" />
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<!-- NELSON -->
+
+					<!-- LIGHTS ON MINIGAME UI -->
+
+					<div id="lights-on-screen">
+						<div class="container">
+							<div class="header">
+								<p class="instructions">MISSION OBJECTIVE: TURN ON ALL THE LIGHTS</p>
+
+								<div class="stats">
+									<span class="moves">OPERATIONS: <span id="move-count">0</span></span>
+								</div>
+							</div>
+
+							<div class="control-panel">
+								<div class="grid-wrapper">
+									<div class="puzzle-grid" id="puzzle-grid"></div>
+								</div>
+							</div>
+
+							<div class="victory-message" id="victory-message">
+								<h1>MISSION COMPLETE</h1>
+								<a class="LO-next" href="fate-end2.html">NEXT</a>
+							</div>
+						</div>
+					</div>
+
+					<!-- MIRELA -->
+
+					<!-- DONT LEAVE ME SEQUENCE -->
+					<div
+						class="hotspot"
+						id="dlm-sofa"
+						data-desc="A nice sofa, seems like noone has sat in this sofa for a long time">
+						<img src="images/assets/mirela/dont-leave-me/dlm-sofa.png" />
+					</div>
+
+					<div
+						class="hotspot"
+						id="dlm-bookshelf"
+						data-desc="A bookcase, these books are nicely colour co-ordinated">
+						<img src="images/assets/mirela/dont-leave-me/dlm-bookshelf.png" />
+					</div>
+
+					<div class="hotspot" id="dlm-locked-cabinet" data-desc="A raggedy locked cabinet">
+						<img src="images/assets/mirela/dont-leave-me/dlm-locked-cabinet.png" />
+					</div>
+
+					<!-- PADLOCK UI SYSTEM -->
+
+					<div id="padlock-ui">
+						<button id="unlock-btn" onclick="checkCode()">Unlock?</button>
+
+						<div id="padlock-dials">
+							<div class="dial">
+								<button onclick="changeDigit(0, -1)">
+									<img src="images/arrow.png" class="n-left-arrow" />
+								</button>
+								<span id="digit0">0</span>
+								<button onclick="changeDigit(0, 1)">
+									<img src="images/arrow.png" class="n-right-arrow" />
+								</button>
+							</div>
+
+							<div class="dial">
+								<button onclick="changeDigit(1, -1)">
+									<img src="images/arrow.png" class="n-left-arrow" />
+								</button>
+								<span id="digit1">0</span>
+								<button onclick="changeDigit(1, 1)">
+									<img src="images/arrow.png" class="n-right-arrow" />
+								</button>
+							</div>
+
+							<div class="dial">
+								<button onclick="changeDigit(2, -1)">
+									<img src="images/arrow.png" class="n-left-arrow" />
+								</button>
+								<span id="digit2">0</span>
+								<button onclick="changeDigit(2, 1)">
+									<img src="images/arrow.png" class="n-right-arrow" />
+								</button>
+							</div>
+						</div>
+					</div>
+
+					<div class="hotspot" id="dlm-locked-door" data-desc="A locked door">
+						<img src="images/assets/mirela/dont-leave-me/dlm-locked-door.png" />
+					</div>
+
+					<div class="hotspot" id="dlm-nightstand" data-desc="A nightand with a strong light">
+						<img src="images/assets/mirela/dont-leave-me/dlm-nightstand.png" />
+					</div>
+
+					<div class="hotspot" id="dlm-hanging-photos" data-desc="Some hanging photos">
+						<img src="images/assets/mirela/dont-leave-me/dlm-hanging-photo.png" />
+					</div>
+
+					<!-- DOCTORS OFFICE -->
+
+					<div class="hotspot" id="do-chairs" data-desc="Some doctor office chairs, theyre kind of uncomfy">
+						<img src="images/assets/mirela/doctors/doctors-office-chairs.png" />
+					</div>
+
+					<div class="hotspot" id="do-family-photo" data-desc="A family photo">
+						<img src="images/assets/mirela/doctors/doctors-office-family-photo.png" />
+					</div>
+
+					<div class="hotspot" id="do-hole" data-desc="A mysterious hole">
+						<img src="images/assets/mirela/doctors/doctors-office-hole.png" />
+					</div>
+
+					<div class="hotspot" id="do-photo" data-desc="A painting">
+						<img src="images/assets/mirela/doctors/doctors-office-photo.png" />
+					</div>
+
+					<div class="hotspot" id="do-plant" data-desc="A tall spiky plant">
+						<img src="images/assets/mirela/doctors/doctors-office-plant.png" />
+					</div>
+
+					<div class="hotspot" id="do-rug" data-desc="A stinky, slighty dirty rug">
+						<img src="images/assets/mirela/doctors/doctors-office-rug.png" />
+					</div>
+
+					<div class="hotspot" id="do-sofa" data-desc="A large brown sofa">
+						<img src="images/assets/mirela/doctors/doctors-office-sofa.png" />
+					</div>
+
+					<!-- HALLWAY SEQUENCE -->
+
+					<div class="hotspot" id="mh-door1" data-desc="Door Number 1">
+						<img src="images/assets/mirela/hallway/mh-door1.png" />
+					</div>
+
+					<div class="hotspot" id="mh-door2" data-desc="Door Number 2">
+						<img src="images/assets/mirela/hallway/mh-door2.png" />
+					</div>
+
+					<div class="hotspot" id="mh-door3" data-desc="Door Number 3">
+						<img src="images/assets/mirela/hallway/mh-door3.png" />
+					</div>
+
+					<div class="hotspot" id="mh-door4" data-desc="Door Number 4">
+						<img src="images/assets/mirela/hallway/mh-door4.png" />
+					</div>
+				</div>
+
+				<!-- PHOTO CAROUSEL POPUP | DONT LEAVE ME ROOM -->
+				<div id="photo-popup">
+					<button id="close-photo-popup"><img src="images/arrow.png" /></button>
+
+					<div class="carousel-container">
+						<!-- LEFT ARROW -->
+						<img src="images/arrow.png" id="prev-photo" class="carousel-arrow" />
+
+						<!-- MAIN CAROUSEL -->
+						<div style="text-align: center">
+							<img id="carousel-display" src="" />
+							<h2 id="carousel-caption"></h2>
+							<div id="carousel-dots"></div>
+						</div>
+
+						<!-- RIGHT ARROW -->
+						<img src="images/arrow.png" id="next-photo" class="carousel-arrow" />
+					</div>
+				</div>
+
+				<!-- –––––––––––––––––––––––––––––––––––––––––––––––
+	MAIN UI
+ –––––––––––––––––––––––––––––––––––––––––––––––––– -->
+
+				<!-- BACK BUTTON -->
+				<button id="back-btn"><img src="images/arrow.png" /></button>
+
+				<!-- OPTIONS -->
+				<div id="options-box"></div>
+
+				<!-- DIALOGUE BOX -->
+				<div id="dialogue-box"></div>
+
+				<!-- INVENTORY -->
+
+				<div id="inventory-panel">
+					<button id="close-inventory">X</button>
+
+					<div id="inventory-carousel"></div>
+
+					<div id="item-info">
+						<h2 id="item-name"></h2>
+						<p id="item-desc"></p>
+					</div>
+				</div>
+
+				<!-- BOTTOM UI BAR -->
+				<div id="bottom-bar">
+					<div id="hover-text"></div>
+					<button id="inventory-btn">Inventory</button>
+				</div>
+
+				<!-- MENU -->
+				<button id="menu"><img src="images/favicon.ico" /></button>
+
+				<div id="pause-overlay" class="overlay-hidden">
+					<div class="pause-content">
+						<button class="pause-btn" onclick="location.reload()">Main Menu</button>
+						<button class="pause-btn" onclick="restartGame()">Restart Game</button>
+						<button class="pause-btn" onclick="toggleMenu()">Back to Game</button>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- AUDIO -->
+		<audio id="a_click" src="audio/default/click.ogg"></audio>
+		<audio id="aD_intro1" src="audio/intro/intro1.ogg"></audio>
+		<audio id="aD_intro2" src="audio/intro/intro2.ogg"></audio>
+		<audio id="aD_intro4" src="audio/intro/intro4.ogg"></audio>
+		<audio id="aD_intro5" src="audio/intro/intro5.ogg"></audio>
+		<audio id="aD_intro6" src="audio/intro/intro6.ogg"></audio>
+		<audio id="aD_intro7" src="audio/intro/intro7.ogg"></audio>
+		<audio id="aD_intro8" src="audio/intro/intro8.ogg"></audio>
+		<audio id="aD_intro9" src="audio/intro/intro9.ogg"></audio>
+		<audio id="aD_intro10" src="audio/intro/intro10.ogg"></audio>
+
+		<!-- Scripts [FILES]
+–––––––––––––––––––––––––––––––––––––––––––––––––– -->
+		<script src="js/cursor.js"></script>
+		<script src="js/main.js"></script>
+	</body>
+</html>
